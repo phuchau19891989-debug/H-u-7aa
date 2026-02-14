@@ -1,0 +1,118 @@
+-- phúc hậu 7a hub Script - Basic Version for Blox Fruits 
+-- Author: Custom Demo (Inspired by Dev-GravityHub) 
+-- Note: Run via loadstring(game:HttpGet("URL"))() 
+ 
+local ReplicatedStorage = game:GetService("ReplicatedStorage") 
+local Players = game:GetService("Players") 
+ 
+local LocalPlayer = Players.LocalPlayer 
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait() 
+local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart") 
+ 
+-- Hàm teleport ngẫu nhiên 
+function teleportRandom() 
+    local randomIsland = {"Pirate Village", "Marineford", "Enies Lobby", "Skypiea"} 
+    local target = randomIsland 
+    print("Teleporting to " .. target) 
+    -- Simulate teleport (trong thực tế dùng RemoteEvent) 
+    HumanoidRootPart.CFrame = CFrame.new(Vector3.new(math.random(-1000, 1000), 50, math.random(-1000, 1000))) 
+end 
+ 
+-- Hàm auto farm level 
+function autoFarmLevel() 
+    print("Starting auto farm...") 
+    while true do 
+        task.wait(1) 
+        -- Tìm enemy gần nhất (demo logic) 
+        for _, enemy in pairs(workspace:GetChildren()) do 
+            if enemy:IsA("Model") and enemy.Name == "Enemy" then 
+                HumanoidRootPart.CFrame = enemy.PrimaryPart.CFrame 
+                -- Trigger attack (giả lập) 
+                fireproximityprompt(enemy.ProximityPrompt) 
+                break 
+            end 
+        end 
+    end 
+end 
+ 
+-- Hàm auto quest 
+function autoQuest() 
+    print("Completing quests...") 
+    for _, quest in ipairs(LocalPlayer.PlayerGui.Main.Quests:GetChildren()) do 
+        if quest:IsA("TextButton") and quest.Text ~= "" then 
+            quest:Click() 
+            task.wait(2) 
+        end 
+    end 
+end 
+ 
+-- Menu GUI cơ bản (dùng để toggle) 
+local screenGui = Instance.new("ScreenGui") 
+screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui") 
+ 
+local frame = Instance.new("Frame") 
+frame.Size = UDim2.new(0.2, 0, 0.3, 0) 
+frame.Position = UDim2.new(0.5, 0, 0.5, 0) 
+frame.AnchorPoint = Vector2.new(0.5, 0.5) 
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25) 
+frame.BorderSizePixel = 0 
+frame.Parent = screenGui 
+ 
+local label = Instance.new("TextLabel") 
+label.Size = UDim2.new(1, 0, 0.1, 0) 
+label.Position = UDim2.new(0, 0, 0, 0) 
+label.BackgroundTransparency = 1 
+label.TextColor3 = Color3.fromRGB(255, 255, 255) 
+label.Text = "PHÚC HẬU 7A HUB MENU" 
+label.Font = Enum.Font.GothamBold 
+label.Parent = frame 
+ 
+local buttonFarm = Instance.new("TextButton") 
+buttonFarm.Size = UDim2.new(0.8, 0, 0.2, 0) 
+buttonFarm.Position = UDim2.new(0.1, 0, 0.1, 0) 
+buttonFarm.BackgroundColor3 = Color3.fromRGB(50, 50, 50) 
+buttonFarm.BorderColor3 = Color3.fromRGB(255, 255, 255) 
+buttonFarm.Text = "Start Auto Farm" 
+buttonFarm.Click:Connect(function() 
+    spawn(autoFarmLevel) 
+end) 
+buttonFarm.Parent = frame 
+ 
+local buttonTeleport = Instance.new("TextButton") 
+buttonTeleport.Size = UDim2.new(0.8, 0, 0.2, 0) 
+buttonTeleport.Position = UDim2.new(0.1, 0, 0.3, 0) 
+buttonTeleport.BackgroundColor3 = Color3.fromRGB(50, 50, 50) 
+buttonTeleport.BorderColor3 = Color3.fromRGB(255, 255, 255) 
+buttonTeleport.Text = "Teleport Random" 
+buttonTeleport.Click:Connect(function() 
+    teleportRandom() 
+end) 
+buttonTeleport.Parent = frame 
+ 
+local buttonQuest = Instance.new("TextButton") 
+buttonQuest.Size = UDim2.new(0.8, 0, 0.2, 0) 
+buttonQuest.Position = UDim2.new(0.1, 0, 0.5, 0) 
+buttonQuest.BackgroundColor3 = Color3.fromRGB(50, 50, 50) 
+buttonQuest.BorderColor3 = Color3.fromRGB(255, 255, 255) 
+buttonQuest.Text = "Auto Complete Quests" 
+buttonQuest.Click:Connect(function() 
+    autoQuest() 
+end) 
+buttonQuest.Parent = frame 
+ 
+print("Gravity Hack loaded! Open GUI to use.") 
+ 
+-- Anti-AFK loop 
+spawn(function() 
+    while true do 
+        task.wait(300) -- Mỗi 5 phút 
+        HumanoidRootPart.CFrame = HumanoidRootPart.CFrame + Vector3.new(0, 1, 0) 
+    end 
+end) 
+ 
+-- Kết nối với game events 
+LocalPlayer.CharacterAdded:Connect(function(newCharacter) 
+    Character = newCharacter 
+    HumanoidRootPart = Character:WaitForChild("HumanoidRootPart") 
+end) 
+
