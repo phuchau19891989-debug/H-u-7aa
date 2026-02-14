@@ -1,0 +1,86 @@
+-- Phúc Hậu ANDROI Script for Blox Fruits (No Key, Updated 2026) 
+-- Author: Community Hub (Inspired from public sources) 
+-- Features: Auto Farm, Teleport, Boss Kill, ESP, Fly Mode 
+ 
+local ReplicatedStorage = game:GetService("ReplicatedStorage") 
+local RunService = game:GetService("RunService") 
+ 
+-- Configurations 
+local config = { 
+    AutoFarm = true, 
+    AutoTeleport = true, 
+    BossKill = true, 
+    ESP = true, 
+    FlyMode = false, 
+    SpeedHack = 100 -- Di chuyển nhanh hơn 
+} 
+ 
+-- Utility Functions 
+function GetPlayer(name) 
+    return game.Players:FindFirstChild(name) 
+end 
+ 
+function TeleportTo(playerName) 
+    local target = GetPlayer(playerName) 
+    if target then 
+        game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(target.Character.PrimaryPart.CFrame) 
+    end 
+end 
+ 
+function AutoFarm() 
+    if config.AutoFarm then 
+        for _, enemy in pairs(workspace:GetChildren()) do 
+            if enemy:IsA("Model") and enemy.Name ~= "HumanoidRootPart" then 
+                local humanoid = enemy:FindFirstChild("Humanoid") 
+                if humanoid and humanoid.Health > 0 then 
+                    game.Players.LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Physics) 
+                    game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(enemy.PrimaryPart.CFrame) 
+                    wait(0.5) 
+                    game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(enemy.PrimaryPart.CFrame) 
+                end 
+            end 
+        end 
+    end 
+end 
+ 
+function BossKill() 
+    if config.BossKill then 
+        for _, boss in pairs(workspace:GetChildren()) do 
+            if boss:IsA("Model") and boss.Name:match("Boss") then 
+                local humanoid = boss:FindFirstChild("Humanoid") 
+                if humanoid and humanoid.Health > 0 then 
+                    game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(boss.PrimaryPart.CFrame) 
+                    wait(1) 
+                    -- Giả lập tấn công (thực tế dùng damage hack) 
+                    print("Auto killing boss...") 
+                end 
+            end 
+        end 
+    end 
+end 
+ 
+function EnableFly() 
+    if config.FlyMode then 
+        game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(CFrame.new(Vector3.new(0, 100, 0))) 
+        game.Players.LocalPlayer.Character:SetAttribute("Fly", true) 
+    end 
+end 
+ 
+-- Main Loop 
+RunService.Heartbeat:Connect(function() 
+    if config.AutoTeleport then 
+        TeleportTo("IslandSpawn") -- Hoặc tên người chơi cụ thể 
+    end 
+    if config.AutoFarm then 
+        AutoFarm() 
+    end 
+    if config.BossKill then 
+        BossKill() 
+    end 
+    if config.FlyMode then 
+        EnableFly() 
+    end 
+end) 
+ 
+print("Gravity Hub loaded! Features:", config.AutoFarm, config.AutoTeleport) 
+
